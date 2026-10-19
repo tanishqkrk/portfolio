@@ -14,13 +14,13 @@ export default function Home() {
           <pre>
             <code></code>
           </pre>
-          <div className="w-52 max-sm:w-36 ">
+          <div className="w-64 max-sm:w-36 ">
             <Image
-              width={400}
-              height={400}
+              width={600}
+              height={600}
               className="w-full"
               alt="My face"
-              src={"/me3.jpg"}
+              src={"/again.webp"}
               priority
               placeholder="blur"
               blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyLVvzNL8Wa2rLYty2pxKxqvZc/l+4y7xvnFuIhTMqL25ajtNE8hnY3b2v2pQ/7f//Z"
@@ -29,17 +29,8 @@ export default function Home() {
         </div>
         <div>
           I&apos;m <span className="font-bold text-white">Tanishq Kaushal</span>
-          , a 23 year old self-taught{" "}
-          <span className="font-bold text-white">software engineer</span> based
-          in New Delhi, India. While working professionally in companies like{" "}
-          <a
-            className="link hover:underline"
-            target="_blank"
-            href="https://www.getprobooking.com/"
-          >
-            Probooking
-          </a>{" "}
-          and currently working at{" "}
+          , a <span className="font-bold text-white">software engineer</span>{" "}
+          based in New Delhi, India. While working professionally at{" "}
           <a
             target="_blank"
             className="link hover:underline"
@@ -61,6 +52,7 @@ export default function Home() {
           (TypeScript, NextJS, redux, all that cool stuff).
           {/* And I&apos;m
           currently learning Golang. */}
+          <br />
           <br />I also practice boxing, lift weights and go on jogs to keep up
           with my unhealthy caffeine habits. Oh! I also like solving
           rubik&apos;s cubes, practicing math quizes, play Chess & Clash of
