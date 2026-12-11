@@ -1,86 +1,82 @@
-import Image from "next/image";
 import Link from "next/link";
+import Footer from "@/components/Footer";
 
-// const keystrokes = {
-//   W: "/work",
-//   R: "/resume.pdf",
-// };
+const MAIL =
+  "https://mail.google.com/mail/u/0/#inbox?compose=jrjtWvNBfbDDHHzMjzkZmkqQfBbKvWrrPbkBXjbcdfnlFhqhFSsbzgDKMnDNrlSVNffTPBrT";
 
 export default function Home() {
   return (
-    <div className="space-y-3 mb-16 text-white/90">
-      <div className="flex gap-12 max-sm:flex-col max-sm:gap-6">
-        <div className="space-y-3">
-          <pre>
-            <code></code>
-          </pre>
-          <div className="w-64 max-sm:w-36 ">
-            <Image
-              width={600}
-              height={600}
-              className="w-full"
-              alt="My face"
-              src={"/again.webp"}
-              priority
-              placeholder="blur"
-              blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyLVvzNL8Wa2rLYty2pxKxqvZc/l+4y7xvnFuIhTMqL25ajtNE8hnY3b2v2pQ/7f//Z"
-            ></Image>
-          </div>
-        </div>
-        <div>
-          I&apos;m <span className="font-bold text-white">Tanishq Kaushal</span>
-          , a <span className="font-bold text-white">software engineer</span>{" "}
-          based in New Delhi, India. While working professionally at{" "}
+    <>
+      <h1 className="mt-[0.5em] text-[1.6em] font-semibold tracking-tight text-ink">
+        Tanishq Kaushal
+      </h1>
+      <p className="mt-[0.25em] text-[0.875em] text-muted">
+        📍 Currently in New Delhi, IN
+      </p>
+
+      <div className="mt-[1.5em] space-y-[1.1em]">
+        <p>
+          Self-taught software engineer living in India. Currently building at{" "}
           <a
-            target="_blank"
-            className="link hover:underline"
+            className="link"
             href="https://www.asymmetri.in/"
+            target="_blank"
+            rel="noreferrer"
           >
             Asymmetri
-          </a>
-          , I also like hacking together projects on the side. Currently working
-          on{" "}
+          </a>{" "}
+          and hacking on side projects like{" "}
           <a
-            className="link hover:underline"
-            target="_blank"
+            className="link"
             href="https://wordrush.site/"
+            target="_blank"
+            rel="noreferrer"
           >
             WordRush
           </a>
-          . My tech stack being{" "}
-          <span className="font-bold text-white">everything JavaScript</span>{" "}
-          (TypeScript, NextJS, redux, all that cool stuff).
-          {/* And I&apos;m
-          currently learning Golang. */}
-          <br />
-          <br />I also practice boxing, lift weights and go on jogs to keep up
-          with my unhealthy caffeine habits. Oh! I also like solving
-          rubik&apos;s cubes, practicing math quizes, play Chess & Clash of
-          Clans (I&apos;m a Town hall 14).
-          <br />
-          {/* Oh btw this theme and font is the same as my code editor {":)"} */}
-          {/* <br /> */}
-          <br />
-          <Link href="/work" className="link hover:underline ">
-            Read about my work.
+          .
+        </p>
+
+        <p>
+          You can{" "}
+          <a className="link" href="/resume.pdf" target="_blank">
+            download my CV
+          </a>{" "}
+          or{" "}
+          <Link className="link" href="/work">
+            read about my work
           </Link>
-          <br />
-          <Link href="/resume.pdf" className="link hover:underline">
-            Resume.
-          </Link>
-        </div>
+          .
+        </p>
+
+        <p>
+          My expertise spans the entire web stack. If it runs in a browser, I
+          can build it. I bring ambitious ideas to life with technical depth, an
+          eye for design, and an uncompromising attention to detail.
+        </p>
+
+        <p>
+          When I&apos;m not building, I practice boxing, lifting weights and
+          going on jogs to keep up with my unhealthy caffeine habits. I also
+          like solving Rubik&apos;s cubes, math quizzes, and playing Chess &
+          Clash of Clans
+          <sup>1</sup>.
+        </p>
+
+        <p>
+          Have an idea for a project? –{" "}
+          <a className="link" href={MAIL} target="_blank" rel="noreferrer">
+            get in touch
+          </a>
+          .
+        </p>
       </div>
-    </div>
+
+      <Footer>
+        <p>
+          <sup>1</sup> Town Hall 15, if you were wondering.
+        </p>
+      </Footer>
+    </>
   );
 }
-
-// function Keystroke({ letter, action }: { letter: string; action: Function }) {
-//   return (
-//     <button
-//       onClick={action()}
-//       className="keystroke max-md:hidden text-white bg-green/80 px-2 text-sm font-semibold"
-//     >
-//       {letter}
-//     </button>
-//   );
-// }

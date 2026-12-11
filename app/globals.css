@@ -2,53 +2,140 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colour tokens: light by default, dark when <html class="dark"> */
 :root {
-  --black:
-    #0b3b61, --red: #ff3a3a, --green: #52ffd0, --yellow: #fff383,
-    --blue: #1376f9, --purple: #c792ea, --cyan: #ff5ed4, --white: #16fda2,
-    --brightBlack: #63686d, --brightRed: #ff54b0, --brightGreen: #74ffd8,
-    --brightYellow: #fcf5ae, --brightBlue: #388eff, --brightPurple: #ae81ff,
-    --brightCyan: #ff6ad7, --brightWhite: #60fbbf, --background: #010c18,
-    --foreground: #ecdef4, --selectionBackground: #38ff9c,
-    --cursorColor: #38ff9d;
+  --bg: #ffffff;
+  --ink: #18181b;
+  --body: #3f3f46;
+  --soft: #52525b;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --line: #e4e4e7;
+  --subtle: #f4f4f5;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0e0e10;
+  --ink: #fafafa;
+  --body: #d4d4d8;
+  --soft: #a1a1aa;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --line: #27272a;
+  --subtle: #1c1c1f;
+  color-scheme: dark;
 }
 
-body {
-  /* color: var(--foreground); */
-  /* background: var(--background); */
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  /* Reserve scrollbar space on every route so the column never shifts */
+  scrollbar-gutter: stable;
+  background: var(--bg);
+  color: var(--body);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Home route never scrolls (see components/Page.tsx) */
+html:has(.fit-screen),
+html:has(.fit-screen) body {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
-.markdown > * {
-  all: revert;
-}
-.blink {
-  animation: blink-animation 1s steps(5, start) infinite;
-  -webkit-animation: blink-animation 1s steps(5, start) infinite;
-}
-@keyframes blink-animation {
-  to {
-    visibility: hidden;
-  }
-}
-@-webkit-keyframes blink-animation {
-  to {
-    visibility: hidden;
-  }
+::selection {
+  background: var(--line);
 }
 
-.markdown a,
-.link {
-  color: #388eff !important;
-  text-decoration: underline !important;
+/* Inline links: dark, underlined, bold — like a plain blog */
+/* Zig-zag underline, shared by inline links on every page */
+.link,
+.prose a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+  transition: text-decoration-color 0.15s;
+}
+.link:hover,
+.prose a:hover {
+  text-decoration-color: var(--ink);
 }
 
-.markdown strong {
-  color: #5da602 !important;
+/* Long-form content (work page MDX) — compact */
+.prose {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.prose > * + * {
+  margin-top: 0.6rem;
+}
+.prose h2 {
+  margin-top: 1.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--subtle);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.prose h3 {
+  margin-top: 1.25rem;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.5rem;
+}
+.prose h3 + .role,
+.prose .role + .role {
+  margin-top: 0.1rem;
+}
+.prose .role {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--soft);
+}
+.prose .role span:last-child {
+  flex-shrink: 0;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.prose .stack {
+  margin-top: 0.1rem;
+  font-size: 14px;
+  color: var(--faint);
+}
+.prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose h3 a {
+  text-decoration-line: none;
+}
+.prose h3 a:hover {
+  text-decoration-line: underline;
+}
+.prose ul {
+  list-style: none;
+  padding: 0;
+}
+.prose ul > li + li {
+  margin-top: 0.6rem;
+}
+.prose code {
+  font-size: 0.85em;
+  background: var(--subtle);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.5rem 0;
 }

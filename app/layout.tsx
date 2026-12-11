@@ -1,53 +1,40 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import //  Arimo,
-// Montaga,
-//  Source_Code_Pro
-"next/font/google";
-import {
-  // Coming_Soon,
-  // Condiment,
-  // Fira_Code,
-  // Lexend_Exa,
-  // Montserrat,
-  // Source_Code_Pro,
-  // Space_Grotesk,
-  // Ubuntu,
-  // JetBrains_Mono,
-  // VT323,
-  IBM_Plex_Mono,
-} from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-//
-export const metadata: Metadata = {
-  title: "Tanishqkrk",
-  description: "Peek into the life of a SWE and clash of clans player.",
-};
+import Avatar from "@/components/Avatar";
+import Page from "@/components/Page";
 
-const armio = IBM_Plex_Mono({
-  weight: ["100", "200", "300", "400", "500", "600", "700"],
-  subsets: ["latin"],
-});
-// const armio = JetBrains_Mono({
-//   weight: ["400"],
-//   subsets: ["latin"],
-// });
+export const metadata: Metadata = {
+  title: "Tanishq Kaushal",
+  description: "Software engineer based in New Delhi, India.",
+};
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className="bg-background text-foreground" lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+        <script
+          // Apply the saved (or system) theme before first paint — no flash.
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- app router root layout applies to every page */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
+        />
       </head>
-      <body
-        className={`${armio.className} antialiased px-72  max-xl:px-40 max-lg:px-20 max-md:px-16 max-sm:px-4 `}
-      >
-        <Header /> {children} <Footer />
+      <body className="font-sans antialiased text-[17px] leading-relaxed">
+        <Page header={<Avatar size={128} />}>{children}</Page>
       </body>
     </html>
   );
