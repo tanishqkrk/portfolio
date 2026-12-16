@@ -28,11 +28,11 @@ export default function Home() {
           and hacking on side projects like{" "}
           <a
             className="link"
-            href="https://wordrush.site/"
+            href="https://ace-dun-nine.vercel.app/"
             target="_blank"
             rel="noreferrer"
           >
-            WordRush
+            Ace
           </a>
           .
         </p>
