@@ -28,7 +28,7 @@ export default function Home() {
           and hacking on side projects like{" "}
           <a
             className="link"
-            href="https://ace-dun-nine.vercel.app/"
+            href="https://www.achievewithace.life/"
             target="_blank"
             rel="noreferrer"
           >
